@@ -3,17 +3,115 @@ import Layout from '../layouts/Layout.astro';
 import Markdown from '../components/Markdown.astro';
 
 const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
+# Governed AI Agent Platform — What It Is and What It Does
 
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
+This is a **production-grade AI automation platform** designed for UK healthcare and NHS environments. It is deployed inside a private cloud boundary (VPC) so patient data stays inside controlled infrastructure.
+
+## The Core Problem It Solves
+
+NHS trusts need AI automation for operational work (referral triage, summarisation, correspondence drafting, reporting) but must meet strict requirements for:
+
+- patient privacy (PHI/PII),
+- clinical safety (DCB0129/DCB0160), and
+- full auditability.
+
+This platform enables safe automation without compromising governance.
+
+## How It Works, Layer by Layer
+
+## 1) User & Access
+
+- Enterprise SSO via Entra ID or Okta.
+- MFA and role-based access control.
+- No local identity store.
+- Role-aware experience:
+  - **C-Suite:** value, ROI, and strategic dashboards.
+  - **Operators:** run history, controls, and kill switch.
+  - **Security/Audit, Engineering, Clinical Safety Officers:** targeted governance and technical views.
+
+## 2) Agent Orchestrator
+
+A containerised orchestration service executes controlled AI workflows:
+
+1. Receives tasks.
+2. Selects tools.
+3. Evaluates policy gates.
+4. Requests human approval when required.
+5. Routes jobs through queueing and retry paths.
+
+Failure handling is first-class:
+
+- Dead Letter Queue (DLQ) for failed jobs.
+- Replay/Reconciliation service for safe reprocessing.
+
+## 3) Governance & Safety (the differentiator)
+
+- **Policy Engine** enforces hard controls:
+  - no PHI to external destinations,
+  - strict tool allowlists,
+  - mandatory human approval for outbound communication,
+  - rate limiting and abuse prevention.
+- **PHI/PII Detection** redacts sensitive data before non-clinical contexts and logs.
+- **Append-only Audit Ledger** with hash-chain integrity prevents tampering.
+- **Clinical Safety Controls** align to DCB0129/DCB0160:
+  - maintained hazard log,
+  - mandatory human validation for clinical content,
+  - explicit assistive-only posture (no autonomous clinical decision-making).
+
+## 4) Data Layer
+
+- PostgreSQL for configuration, KPI aggregates, and agent registry.
+- Object storage for evidence bundles and documents.
+- Optional vector store for RAG, disabled by default and gated by DPIA.
+
+## 5) Observability & Security Monitoring
+
+- OpenTelemetry across services.
+- Centralised logging with SIEM forwarding (Sentinel or Splunk).
+- Detection of:
+  - policy violations,
+  - anomalous access patterns,
+  - abnormal model usage spikes.
+
+## 6) Model Hosting Options
+
+- **Option A:** managed private LLM endpoints (e.g., Azure OpenAI/AWS Bedrock private access).
+- **Option B:** self-hosted open models on GPU nodes (vLLM/TGI).
+- **Option C (hybrid external for non-PHI):** locked by default; requires exceptional DPIA and board-level approval.
+
+## 7) Integrations
+
+Built for real healthcare workflows:
+
+- EHR/EPR integrations (e.g., SystmOne, Cerner, Epic, EMIS),
+- NHS Spine and FHIR APIs,
+- M365/SharePoint,
+- Optional ServiceNow/Jira.
+
+All integrations are API-led over approved private networking patterns.
+
+## What This Means in Practice
+
+**Example:** Overnight discharge-letter summarisation.
+
+1. Task enters queue.
+2. Policy gate authorises action.
+3. PHI detection redacts sensitive logging context.
+4. Orchestrator calls a private LLM endpoint.
+5. Human-in-the-loop approval applies for clinical output.
+6. Approved summary is written back to EPR.
+7. Every step is written to immutable audit ledger.
+
+**Business outcome:** measurable administrative time savings.
+
+**Governance outcome:** policy violations are blocked in real time, sent to SIEM, and can trigger agent pause.
+
+## Who This Is For
+
+This platform framing is designed for NHS trust CIOs, CCIOs, DPOs, clinical safety leads, and governance stakeholders who need proof that AI governance is structural—not bolted on later.
 `;
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="Governed AI Agent Platform">
+    <Markdown content={explainer} class="max-w-4xl mb-10 text-lg" />
 </Layout>
